@@ -1,0 +1,1059 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Motii! | Special Surprise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe6f2 100%);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* ===== FLOATING HEARTS BACKGROUND ===== */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff6bcb;
+            font-size: 24px;
+            animation: floatHeart 15s linear infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* ===== PAGE SECTIONS ===== */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 50px;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* ===== PAGE 1: START SCREEN ===== */
+        .start-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 90vh;
+            padding: 20px;
+        }
+        
+        .birthday-title {
+            font-size: 4.5rem;
+            background: linear-gradient(45deg, #ff6bcb, #9c4dff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .special-name {
+            font-size: 4rem;
+            color: #ff6bcb;
+            margin: 30px 0;
+            font-weight: 800;
+            animation: glow 2s ease-in-out infinite alternate;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .special-name::after {
+            content: '💖';
+            position: absolute;
+            right: -60px;
+            top: 0;
+            font-size: 3rem;
+            animation: bounce 1s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { 
+                text-shadow: 0 0 10px rgba(255, 107, 203, 0.5),
+                           0 0 20px rgba(255, 107, 203, 0.3);
+            }
+            to { 
+                text-shadow: 0 0 20px rgba(255, 107, 203, 0.8),
+                           0 0 30px rgba(255, 107, 203, 0.6),
+                           0 0 40px rgba(255, 107, 203, 0.4);
+            }
+        }
+        
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+        
+        .start-subtitle {
+            font-size: 1.6rem;
+            color: #666;
+            max-width: 800px;
+            margin: 20px auto 40px;
+            line-height: 1.6;
+        }
+        
+        .start-btn {
+            background: linear-gradient(45deg, #ff6bcb, #9c4dff);
+            color: white;
+            border: none;
+            padding: 22px 60px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(255, 107, 203, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 203, 0.4);
+        }
+        
+        .start-btn:hover::before {
+            left: 100%;
+        }
+        
+        /* ===== QUIZ SECTION ===== */
+        .quiz-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .quiz-container {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            border: 4px solid #ffd1dc;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quiz-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #ff6bcb, #9c4dff);
+        }
+        
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .quiz-title {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #ff6bcb, #9c4dff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        
+        .quiz-subtitle {
+            font-size: 1.4rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .quiz-question {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: #444;
+            line-height: 1.6;
+            font-weight: 600;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .quiz-options {
+            display: grid;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .quiz-option {
+            padding: 25px;
+            background: #fff0f5;
+            border: 3px solid transparent;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            font-weight: 500;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quiz-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s;
+        }
+        
+        .quiz-option:hover {
+            background: #ffd1dc;
+            transform: translateX(15px) scale(1.02);
+            border-color: #ff6bcb;
+            box-shadow: 0 10px 25px rgba(255, 107, 203, 0.2);
+        }
+        
+        .quiz-option:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .quiz-option.selected {
+            background: #ff6bcb;
+            color: white;
+            border-color: #ff6bcb;
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(255, 107, 203, 0.3);
+        }
+        
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+        }
+        
+        .quiz-btn {
+            padding: 18px 40px;
+            background: linear-gradient(45deg, #ff6bcb, #9c4dff);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(255, 107, 203, 0.3);
+        }
+        
+        .quiz-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255, 107, 203, 0.4);
+        }
+        
+        .quiz-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .quiz-progress {
+            text-align: center;
+            color: #666;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        /* ===== FINAL SURPRISE SECTION ===== */
+        .final-section {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: #9c4dff;
+            margin-bottom: 50px;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6bcb, #9c4dff);
+            border-radius: 5px;
+        }
+        
+        /* ===== MEMORY SECTION ===== */
+        .memory-section {
+            background: white;
+            border-radius: 30px;
+            padding: 60px;
+            margin: 60px 0;
+            border: 4px solid #ffd1dc;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .memory-title {
+            font-size: 2.8rem;
+            color: #9c4dff;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+        
+        .memory-content {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #444;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .highlight {
+            background: linear-gradient(45deg, transparent 50%, #fff0f5 50%);
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+        
+        /* ===== SECRET MESSAGES ===== */
+        .secret-messages {
+            background: linear-gradient(135deg, #fff0f5, white);
+            padding: 60px;
+            border-radius: 30px;
+            margin: 60px 0;
+            text-align: center;
+            border: 4px solid #ffd1dc;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .secret-box {
+            display: inline-block;
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            margin: 25px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            width: 350px;
+            max-width: 100%;
+            border: 3px solid transparent;
+        }
+        
+        .secret-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #ff6bcb, #9c4dff);
+        }
+        
+        .secret-box:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 25px 50px rgba(255, 107, 203, 0.3);
+            border-color: #ff6bcb;
+        }
+        
+        .secret-box h3 {
+            font-size: 1.8rem;
+            color: #9c4dff;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .secret-message {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.6s ease;
+            color: #666;
+            text-align: left;
+            line-height: 1.6;
+            font-size: 1.2rem;
+            opacity: 0;
+        }
+        
+        .secret-box.active .secret-message {
+            max-height: 500px;
+            padding-top: 25px;
+            opacity: 1;
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 60px;
+            border-top: 4px solid #ffd1dc;
+            background: white;
+            border-radius: 30px 30px 0 0;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .footer-text {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .signature {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #ff6bcb, #9c4dff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        
+        /* ===== NAVIGATION BUTTONS ===== */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            max-width: 800px;
+            margin: 50px auto 0;
+        }
+        
+        .nav-btn {
+            padding: 18px 40px;
+            background: linear-gradient(45deg, #ff6bcb, #9c4dff);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(255, 107, 203, 0.3);
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 107, 203, 0.4);
+        }
+        
+        .nav-btn.hidden {
+            visibility: hidden;
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .birthday-title {
+                font-size: 3rem;
+            }
+            
+            .special-name {
+                font-size: 2.5rem;
+            }
+            
+            .special-name::after {
+                right: -40px;
+                font-size: 2rem;
+            }
+            
+            .quiz-title {
+                font-size: 2.2rem;
+            }
+            
+            .quiz-question {
+                font-size: 1.4rem;
+            }
+            
+            .quiz-option {
+                font-size: 1.1rem;
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .secret-box {
+                width: 100%;
+                margin: 15px 0;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* ===== LOADING SCREEN ===== */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6bcb, #9c4dff);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-text {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== LOADING SCREEN ===== -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-text">Loading special surprises for Motii...</div>
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- ===== FLOATING HEARTS BACKGROUND ===== -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <div class="container">
+        <!-- ===== PAGE 1: START SCREEN ===== -->
+        <section class="page active" id="page1">
+            <div class="start-screen">
+                <h1 class="birthday-title">🎂 Happy Birthday! 🎉</h1>
+                <div class="special-name" id="specialName">My Motii 💖</div>
+                <p class="start-subtitle">
+                    A very special birthday celebration for the most special person in my life!<br>
+                    Let's see how well you know our beautiful journey together...
+                </p>
+                <button class="start-btn" onclick="nextPage()">
+                    <i class="fas fa-play-circle"></i> Start Motii Quiz
+                </button>
+            </div>
+        </section>
+
+        <!-- ===== PAGE 2: QUIZ SECTION ===== -->
+        <section class="page" id="page2">
+            <div class="quiz-section">
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <h2 class="quiz-title">The Motii Quiz</h2>
+                        <p class="quiz-subtitle">How well do you know our beautiful journey?</p>
+                    </div>
+                    
+                    <div id="quizContent">
+                        <!-- Quiz will be loaded here dynamically -->
+                    </div>
+                    
+                    <div class="quiz-navigation">
+                        <button class="quiz-btn" id="prevBtn" onclick="prevQuestion()" style="visibility: hidden;">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        
+                        <div class="quiz-progress" id="quizProgress">
+                            Question 1 of 7
+                        </div>
+                        
+                        <button class="quiz-btn" id="nextBtn" onclick="nextQuestion()">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="prevPage()">
+                        <i class="fas fa-home"></i> Back to Home
+                    </button>
+                    <button class="nav-btn" onclick="nextPage()" id="nextPageBtn" style="display: none;">
+                        See Final Surprise <i class="fas fa-gift"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PAGE 3: FINAL SURPRISE ===== -->
+        <section class="page" id="page3">
+            <div class="final-section">
+                <!-- Memory Section -->
+                <div class="memory-section">
+                    <h2 class="memory-title">We Met in Class 11th 💕</h2>
+                    <div class="memory-content">
+                        <p>Remember <span class="highlight">Class 11th</span>? That's where our beautiful story began...</p>
+                        <p style="margin-top: 25px;">From shy glances to endless conversations, from sharing notes to sharing dreams. 
+                        Every bench, every classroom, every moment became special because of you.</p>
+                        <p style="margin-top: 25px; color: #ff6bcb; font-weight: 700; font-size: 1.5rem;">
+                            You're not just my favorite buddy, you're my favorite memory from Class 11th! ❤️
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Secret Messages -->
+                <div class="secret-messages">
+                    <h2 class="section-title">💌 Secret Messages for Motii</h2>
+                    <p style="color: #666; margin-bottom: 40px; font-size: 1.3rem;">
+                        Click on these boxes to reveal special messages
+                    </p>
+                    
+                    <div class="secret-box" onclick="revealMessage(this)">
+                        <h3>Message #1</h3>
+                        <div class="secret-message">
+                            <strong>My Motii,</strong><br>
+                            You know I call you "Motii" with so much love. Every time I say it, it reminds me of how precious you are to me. You're not just a friend, you're my most valuable gem. 💎
+                        </div>
+                    </div>
+                    
+                    <div class="secret-box" onclick="revealMessage(this)">
+                        <h3>Message #2</h3>
+                        <div class="secret-message">
+                            <strong>Drama Queen,</strong><br>
+                            I know how much you love watching dramas! Remember all those times we discussed episodes? I miss those conversations. Let's binge-watch something together soon! 📺
+                        </div>
+                    </div>
+                    
+                    <div class="secret-box" onclick="revealMessage(this)">
+                        <h3>Message #3</h3>
+                        <div class="secret-message">
+                            <strong>Birthday Girl,</strong><br>
+                            5th January - your special day! I wish you endless happiness, success in everything you do, and all the love you deserve. May all your dreams come true! 🎂
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer -->
+                <div class="footer">
+                    <p class="footer-text">
+                        Made with infinite love, countless memories, and endless wishes
+                    </p>
+                    <div class="signature">
+                        From Faizyy, Your Buddy ❤️
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="prevPage()">
+                        <i class="fas fa-arrow-left"></i> Back to Quiz
+                    </button>
+                    <button class="nav-btn" onclick="goToHome()">
+                        <i class="fas fa-home"></i> Back to Home
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== BACKGROUND MUSIC PLAYER ===== -->
+    <div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+        <button id="musicToggle" style="background: #ff6bcb; color: white; border: none; width: 60px; height: 60px; border-radius: 50%; font-size: 1.4rem; cursor: pointer; box-shadow: 0 8px 25px rgba(0,0,0,0.2); transition: all 0.3s ease;">
+            <i class="fas fa-music"></i>
+        </button>
+    </div>
+
+    <script>
+        // ===== GLOBAL VARIABLES =====
+        let currentPage = 1;
+        let currentQuestion = 0;
+        let quizScore = 0;
+        let userAnswers = [];
+        
+        // ===== QUIZ QUESTIONS (MOTII SPECIFIC) =====
+        const quizQuestions = [
+            {
+                question: "What's Motii's birthdate?",
+                options: ["5th January", "5th February", "5th March", "5th April"],
+                correct: 0
+            },
+            {
+                question: "What does Motii love to watch?",
+                options: ["Movies", "DRAMAS (Her favorite!)", "Sports", "News"],
+                correct: 1
+            },
+            {
+                question: "How do I call Motii affectionately?",
+                options: ["Dear", "Sweetheart", "MOTII (with love!)", "Babe"],
+                correct: 2
+            },
+            {
+                question: "What special title do I give Motii?",
+                options: ["Best Friend", "My Buddy", "Favorite Person", "ALL OF THESE!"],
+                correct: 3
+            },
+            {
+                question: "When did we first meet?",
+                options: ["Class 9th", "Class 10th", "CLASS 11TH", "College"],
+                correct: 2
+            },
+            {
+                question: "What makes Motii special to me?",
+                options: ["Her smile", "Our conversations", "The bond we share", "EVERYTHING!"],
+                correct: 3
+            },
+            {
+                question: "What's my birthday wish for Motii?",
+                options: ["Success", "Happiness", "All her dreams come true", "ALL OF THE ABOVE!"],
+                correct: 3
+            }
+        ];
+        
+        // ===== PAGE NAVIGATION =====
+        function nextPage() {
+            if (currentPage < 3) {
+                document.getElementById(`page${currentPage}`).classList.remove('active');
+                currentPage++;
+                document.getElementById(`page${currentPage}`).classList.add('active');
+                
+                // Initialize page content
+                if (currentPage === 2) {
+                    loadQuiz();
+                }
+            }
+        }
+        
+        function prevPage() {
+            if (currentPage > 1) {
+                document.getElementById(`page${currentPage}`).classList.remove('active');
+                currentPage--;
+                document.getElementById(`page${currentPage}`).classList.add('active');
+            }
+        }
+        
+        function goToHome() {
+            document.getElementById(`page${currentPage}`).classList.remove('active');
+            currentPage = 1;
+            document.getElementById(`page${currentPage}`).classList.add('active');
+        }
+        
+        // ===== QUIZ FUNCTIONS =====
+        function loadQuiz() {
+            currentQuestion = 0;
+            quizScore = 0;
+            userAnswers = [];
+            renderQuestion();
+        }
+        
+        function renderQuestion() {
+            const question = quizQuestions[currentQuestion];
+            const quizContent = document.getElementById('quizContent');
+            const progress = document.getElementById('quizProgress');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            // Update progress
+            progress.textContent = `Question ${currentQuestion + 1} of ${quizQuestions.length}`;
+            
+            // Show/hide previous button
+            prevBtn.style.visibility = currentQuestion === 0 ? 'hidden' : 'visible';
+            
+            // Change next button text on last question
+            if (currentQuestion === quizQuestions.length - 1) {
+                nextBtn.innerHTML = 'Show Results <i class="fas fa-trophy"></i>';
+            } else {
+                nextBtn.innerHTML = 'Next <i class="fas fa-arrow-right"></i>';
+            }
+            
+            // Render question and options
+            let optionsHTML = '';
+            question.options.forEach((option, index) => {
+                let optionClass = 'quiz-option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionClass += ' selected';
+                }
+                optionsHTML += `<div class="${optionClass}" onclick="selectAnswer(${index})">${option}</div>`;
+            });
+            
+            quizContent.innerHTML = `
+                <div class="quiz-question">${question.question}</div>
+                <div class="quiz-options">${optionsHTML}</div>
+            `;
+        }
+        
+        function selectAnswer(index) {
+            userAnswers[currentQuestion] = index;
+            renderQuestion();
+        }
+        
+        function nextQuestion() {
+            if (userAnswers[currentQuestion] === undefined) {
+                alert("Please select an answer before proceeding!");
+                return;
+            }
+            
+            if (currentQuestion < quizQuestions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+        
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+        
+        function showQuizResults() {
+            // Calculate score
+            quizScore = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === quizQuestions[index].correct) {
+                    quizScore++;
+                }
+            });
+            
+            const quizContent = document.getElementById('quizContent');
+            const quizNav = document.querySelector('.quiz-navigation');
+            const nextPageBtn = document.getElementById('nextPageBtn');
+            
+            // Show results
+            quizContent.innerHTML = `
+                <div style="text-align: center; padding: 40px 0;">
+                    <h2 style="color: #9c4dff; font-size: 2.8rem; margin-bottom: 20px;">
+                        <i class="fas fa-trophy"></i> Quiz Complete!
+                    </h2>
+                    <div style="font-size: 6rem; color: #ff6bcb; margin: 30px 0; font-weight: 900;">
+                        ${quizScore}/${quizQuestions.length}
+                    </div>
+                    <p style="font-size: 1.5rem; color: #666; margin-bottom: 20px;">
+                        You scored ${quizScore} out of ${quizQuestions.length}!
+                    </p>
+                    <div style="background: #fff0f5; padding: 30px; border-radius: 20px; margin: 30px 0; border: 3px solid #ffd1dc;">
+                        <p style="font-size: 1.4rem; font-weight: 600;">
+                            ${quizScore === quizQuestions.length ? 'Perfect score! You truly know our Motii inside out! 🎉' :
+                              quizScore >= quizQuestions.length - 2 ? 'Excellent! You know Motii very well! 😍' :
+                              quizScore >= quizQuestions.length / 2 ? 'Good job! You\'re getting to know Motii better! 😊' :
+                              'Nice try! You\'ll learn more about Motii as our journey continues! 💖'}
+                        </p>
+                    </div>
+                    <p style="font-size: 1.3rem; color: #888; margin-top: 30px;">
+                        Now let's see your birthday surprise!
+                    </p>
+                </div>
+            `;
+            
+            // Hide quiz navigation
+            quizNav.style.display = 'none';
+            
+            // Show next page button
+            nextPageBtn.style.display = 'flex';
+            
+            // Show confetti effect
+            createConfetti();
+        }
+        
+        // ===== SECRET MESSAGES =====
+        function revealMessage(element) {
+            element.classList.add('active');
+        }
+        
+        // ===== CONFETTI EFFECT =====
+        function createConfetti() {
+            const colors = ['#ff6bcb', '#9c4dff', '#4d8bff', '#ffd166', '#ffa8a8'];
+            
+            for (let i = 0; i < 200; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = Math.random() * 15 + 5 + 'px';
+                confetti.style.height = confetti.style.width;
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-30px';
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                
+                document.body.appendChild(confetti);
+                
+                // Animation
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight + 30}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 4000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+        
+        // ===== FLOATING HEARTS =====
+        function createHearts() {
+            const heartsContainer = document.getElementById('floatingHearts');
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.animationDuration = Math.random() * 10 + 10 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // ===== BACKGROUND MUSIC =====
+        let musicPlaying = false;
+        const musicToggle = document.getElementById('musicToggle');
+        
+        // Create audio element for background music
+        const backgroundMusic = new Audio('https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.mp3');
+        backgroundMusic.loop = true;
+        backgroundMusic.volume = 0.3;
+        
+        musicToggle.addEventListener('click', function() {
+            if (musicPlaying) {
+                backgroundMusic.pause();
+                musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+                musicToggle.style.background = '#ff6bcb';
+                musicToggle.style.transform = 'scale(1)';
+            } else {
+                backgroundMusic.play().catch(e => {
+                    console.log('Autoplay prevented. User interaction needed.');
+                    alert('Click the music button again to start the birthday song!');
+                });
+                musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+                musicToggle.style.background = '#9c4dff';
+                musicToggle.style.transform = 'scale(1.1)';
+            }
+            musicPlaying = !musicPlaying;
+        });
+        
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide loading screen
+            setTimeout(function() {
+                document.getElementById('loadingScreen').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                }, 500);
+            }, 2000);
+            
+            // Create floating hearts
+            createHearts();
+            
+            // Typewriter effect for special name
+            const nameElement = document.getElementById('specialName');
+            const originalText = nameElement.textContent;
+            nameElement.textContent = '';
+            
+            let i = 0;
+            function typeWriter() {
+                if (i < originalText.length) {
+                    nameElement.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 120);
+                }
+            }
+            setTimeout(typeWriter, 800);
+        });
+    </script>
+</body>
+</html>
